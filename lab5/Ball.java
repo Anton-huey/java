@@ -1,6 +1,7 @@
 package lab5;
 
 import java.awt.*;
+import java.nio.file.WatchEvent;
 
 /**
  * ****************************************************************************************
@@ -68,18 +69,22 @@ class Ball {
     void wallCollision(int WALL_THICKNESS, int TABLE_HEIGHT, int TABLE_WIDTH) {
         if (isMoving()) {
             if (position.x - RADIUS <= WALL_THICKNESS) {
+                position.x = WALL_THICKNESS + RADIUS + 1; 
                 velocity.x = -velocity.x;
             }
 
             if (position.x + RADIUS >= WALL_THICKNESS + TABLE_WIDTH) {
+                position.x = TABLE_WIDTH + WALL_THICKNESS - RADIUS - 1;
                 velocity.x = -velocity.x;
             }  
 
             if (position.y - RADIUS <= WALL_THICKNESS) {
+                position.y = WALL_THICKNESS + RADIUS + 1;
                 velocity.y = -velocity.y;
             }
 
             if (position.y + RADIUS >= WALL_THICKNESS + TABLE_HEIGHT) {
+                position.y = TABLE_HEIGHT + WALL_THICKNESS - RADIUS - 1;
                 velocity.y = -velocity.y;
             }
         }
