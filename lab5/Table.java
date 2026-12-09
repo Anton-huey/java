@@ -57,7 +57,7 @@ class Table extends JPanel implements MouseListener, MouseMotionListener, Action
         ball2.shoot();
         ball1.wallCollision(WALL_THICKNESS, TABLE_HEIGHT, TABLE_WIDTH);
         ball2.wallCollision(WALL_THICKNESS, TABLE_HEIGHT, TABLE_WIDTH);
-        ball1.collidedWith(ball2);
+        ball2.collidedWith(ball1);
         if (!simulationTimer.isRunning()) {
             simulationTimer.start();      
         }

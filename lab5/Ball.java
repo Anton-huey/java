@@ -19,8 +19,9 @@ class Ball {
     private final double FRICTION            = 0.015;                          // its friction constant (normed for 100 updates/second)
     private final double FRICTION_PER_UPDATE =                                 // friction applied each simulation step
                           1.0 - Math.pow(1.0 - FRICTION,                       // don't ask - I no longer remember how I got to this
-                                         100.0 / Billiard.UPDATE_FREQUENCY);           
-    private Coord position;
+                                         100.0 / Billiard.UPDATE_FREQUENCY);
+    private final int BORDER_COLLISION_OFFSET = 1;           
+    private final Coord position;
     private Coord velocity;
     private Coord aimPosition;              // if aiming for a shot, ow null
 
@@ -68,22 +69,22 @@ class Ball {
     void wallCollision(int WALL_THICKNESS, int TABLE_HEIGHT, int TABLE_WIDTH) {
         if (isMoving()) {
             if (position.x - RADIUS <= WALL_THICKNESS) {
-                position.x = WALL_THICKNESS + RADIUS + 1; 
+                position.x = WALL_THICKNESS + RADIUS + BORDER_COLLISION_OFFSET; 
                 velocity.x = -velocity.x;
             }
 
             if (position.x + RADIUS >= WALL_THICKNESS + TABLE_WIDTH) {
-                position.x = TABLE_WIDTH + WALL_THICKNESS - RADIUS - 1;
+                position.x = TABLE_WIDTH + WALL_THICKNESS - RADIUS - BORDER_COLLISION_OFFSET;
                 velocity.x = -velocity.x;
             }  
 
             if (position.y - RADIUS <= WALL_THICKNESS) {
-                position.y = WALL_THICKNESS + RADIUS + 1;
+                position.y = WALL_THICKNESS + RADIUS + BORDER_COLLISION_OFFSET;
                 velocity.y = -velocity.y;
             }
 
             if (position.y + RADIUS >= WALL_THICKNESS + TABLE_HEIGHT) {
-                position.y = TABLE_HEIGHT + WALL_THICKNESS - RADIUS - 1;
+                position.y = TABLE_HEIGHT + WALL_THICKNESS - RADIUS - BORDER_COLLISION_OFFSET;
                 velocity.y = -velocity.y;
             }
         }

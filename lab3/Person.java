@@ -6,11 +6,11 @@ import java.util.Random;
 class Person {
     private boolean isSick;
     private boolean isDead;
-    private static final double GET_WELL_PROB = 0.2;
-    private static final double DIE_PROB = 0.002;
-    private static final double INFECT_PROB = 0.02;
+    private static final double GET_WELL_PROB = 0;
+    private static final double DIE_PROB = 1;
+    private static final double INFECT_PROB = 0.2;
     private static final double RANGE = 100;
-    private static final int DAYS_IMMUNE = 1000;
+    private static final int DAYS_IMMUNE = 0;
 
     //covid 19 parameters
     private static final double DISTANCING = 0.0;

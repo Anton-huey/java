@@ -15,6 +15,10 @@ public class Simulation {
         int peakSick = 0, peakDay = 0, reprodAtPeak = 0;
 
         while (village.countSick() > 0) {
+
+            village.dayPassesAll();
+            daysPassed++;
+
             int sick=village.countSick();
             int immune=village.countImmune();
             int dead=village.countDead();
@@ -27,9 +31,7 @@ public class Simulation {
                 peakDay=daysPassed;
                 reprodAtPeak=reprod;
             }
-
-            village.dayPassesAll();
-            daysPassed++;
+            
         }
 
         System.out.println();
