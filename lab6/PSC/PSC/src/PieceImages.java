@@ -15,31 +15,23 @@ import java.security.cert.X509Certificate;
 public class PieceImages {
     BufferedImage BB, BK, BN, BP, BQ, BR, WB, WK, WN, WP, WQ, WR;
     PieceImages () {
-        // first try from my website. Ugly stuff to get around certificates!
-        TrustManager[] trustAllCerts = new TrustManager[] { new X509TrustManager() {
-            public java.security.cert.X509Certificate[] getAcceptedIssuers() {return null;}
-            public void checkClientTrusted(X509Certificate[] certs, String authType) {}
-            public void checkServerTrusted(X509Certificate[] certs, String authType) {}
-        }};
-
         //originals are here: String url = "https://upload.wikimedia.org/wikipedia/commons/2/28/Chess_nlt60.png";
+        // But we'll use local files instead.
 
         try {
-            SSLContext sc = SSLContext.getInstance("SSL");
-            sc.init(null, trustAllCerts, new java.security.SecureRandom());
-            HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
-            BB = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/BB.png"));
-            BK = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/BK.png"));
-            BN = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/BN.png"));
-            BP = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/BP.png"));
-            BQ = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/BQ.png"));
-            BR = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/BR.png"));
-            WB = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/WB.png"));
-            WK = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/WK.png"));
-            WN = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/WN.png"));
-            WP = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/WP.png"));
-            WQ = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/WQ.png"));
-            WR = ImageIO.read(new URL("https://user.it.uu.se/~joachim/Pieces/WR.png"));
+            BB = ImageIO.read(getClass().getResourceAsStream("Pieces/BB.png"));
+            BK = ImageIO.read(getClass().getResourceAsStream("Pieces/BK.png"));
+            BN = ImageIO.read(getClass().getResourceAsStream("Pieces/BN.png"));
+            BP = ImageIO.read(getClass().getResourceAsStream("Pieces/BP.png"));
+            BQ = ImageIO.read(getClass().getResourceAsStream("Pieces/BQ.png"));
+            BR = ImageIO.read(getClass().getResourceAsStream("Pieces/BR.png"));
+
+            WB = ImageIO.read(getClass().getResourceAsStream("Pieces/WB.png"));
+            WK = ImageIO.read(getClass().getResourceAsStream("Pieces/WK.png"));
+            WN = ImageIO.read(getClass().getResourceAsStream("Pieces/WN.png"));
+            WP = ImageIO.read(getClass().getResourceAsStream("Pieces/WP.png"));
+            WQ = ImageIO.read(getClass().getResourceAsStream("Pieces/WQ.png"));
+            WR = ImageIO.read(getClass().getResourceAsStream("Pieces/WR.png"));
 
         } catch (Exception e) {
             System.out.println("Failed to load image");

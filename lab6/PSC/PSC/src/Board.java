@@ -9,7 +9,7 @@ class Board {
     static final int TILESIZE = BoardGraphics.TILESIZE;
     final private PieceColor orientation;
     final private Tile[][] tileTable = new Tile[8][8];
-    final private ArrayList<Tile> allTiles = new ArrayList();
+    final private ArrayList<Tile> allTiles = new ArrayList<>();
     final private Player thePlayer;
     final private ComputeControl theComputeControl = new ComputeControl();
     final private BoardGraphics boardGraphics = new BoardGraphics();

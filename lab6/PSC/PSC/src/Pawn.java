@@ -46,7 +46,7 @@ class Pawn extends Piece {
         final int file = getTilePosition().x;
         final int rowInFront = isMine() ? row - 1 : row + 1;
         final int twoRowsInFront = isMine() ? row - 2 : row + 2;
-        final ArrayList<TilePosition> result = new ArrayList();
+        final ArrayList<TilePosition> result = new ArrayList<>();
 
         final TilePosition frontPos = new TilePosition(file, rowInFront);
         final TilePosition leftFrontPos = new TilePosition(file - 1, rowInFront);

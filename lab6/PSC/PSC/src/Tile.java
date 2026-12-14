@@ -76,8 +76,8 @@ class Tile {
     }
 
     private void paintLabel(Graphics g) {
-        if (isDark) g.setColor(color.WHITE);
-        else g.setColor(color.BLACK);
+        if (isDark) g.setColor(Color.WHITE);
+        else g.setColor(Color.BLACK);
         g.setFont(new Font("TimesRoman", Font.BOLD, 12));
         if (isBottom()) {
             g.drawString(String.valueOf(name.charAt(0)), pos.x * SIZE + SIZE / 2 - LABEL_OFFSET, (pos.y + 1) * SIZE-LABEL_OFFSET/2);

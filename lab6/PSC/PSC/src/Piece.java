@@ -19,7 +19,7 @@ abstract class Piece {
     private boolean hasMoved = false;
 
     Piece (Board board, TilePosition pos, PieceColor color) {
-        SIZE = board.TILESIZE;
+        SIZE = Board.TILESIZE;
         this.board = board;
         this.position = pos;
         this.color = color;
@@ -34,7 +34,7 @@ abstract class Piece {
          BufferedImage image = null;
          name = (color == PieceColor.White) ? "W" : "B";
          name += designator;
-         InputStream is = Main.class.getResourceAsStream("Pieces/"+name+".png");
+         InputStream is = Main.class.getResourceAsStream("/Pieces/"+name+".png");
            try {
              image = ImageIO.read(is);
          }
