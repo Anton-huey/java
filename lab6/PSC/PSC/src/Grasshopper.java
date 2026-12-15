@@ -13,7 +13,7 @@ public class Grasshopper extends Queen {
             while (jump.isLegal()&&isFree(jump)){
                 jump = jump.add(dir);
             }
-            if (jump.isLegal())continue;
+            if (!jump.isLegal()) continue;
             TilePosition landing = jump.add(dir);
             if (isLegitimateTarget(landing)) attack.add(landing);
         }
