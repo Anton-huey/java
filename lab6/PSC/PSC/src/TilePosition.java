@@ -44,6 +44,9 @@ class DraggedPosition {  // position in pixels
     }
 
     TilePosition tilePosition () {
-       return new TilePosition(x / Board.TILESIZE , y / Board.TILESIZE);
+        return new TilePosition(
+            Math.floorDiv(x, Board.TILESIZE), 
+            Math.floorDiv(y, Board.TILESIZE)
+        );
     }
 }
