@@ -4,7 +4,7 @@ class Message implements Serializable {
     TilePosition source;
     TilePosition target;
     PieceType promotionType;
-    boolean offerDraw, acceptDraw, rejectDraw, resign, loseOnTime;
+    boolean offerDraw, acceptDraw, rejectDraw, resign, loseOnTime, halveTime;
     String time;
 
     Message () {}
@@ -33,6 +33,10 @@ class Message implements Serializable {
 
     void resign() {
         resign = true;
+    }
+
+    void halveTime() {
+        halveTime = true;
     }
 
     void loseOnTime () {loseOnTime = true;}

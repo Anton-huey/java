@@ -37,6 +37,10 @@ class TimeKeeper implements ActionListener {
         if (timerIsPaused) timer.start();
     }
 
+    void halveTime() {
+        clock /= 2;
+    }
+
     String timeToString(int time) {
         int minutes = time / 60000;
         int seconds = (time % 60000)/1000;

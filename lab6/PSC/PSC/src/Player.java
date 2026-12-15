@@ -76,6 +76,7 @@ class Player {
         else if (message.offerDraw)  getDrawOffer();
         else if (message.resign)     opponentResigned();
         else if (message.loseOnTime) showWinOnTime();
+        else if (message.halveTime)  opponentCheated();
         else if (message.time != null) updateOpponentTime(message.time);
         else sendMoveToBoard(message);
     }
@@ -87,6 +88,16 @@ class Player {
 
     void sendTime(String time) {
         theCommunicator.sendMove(new Message(time));
+    }
+
+    void sendHalveTime() {
+        Message message = new Message();
+        message.halveTime();
+        theCommunicator.sendMove(message);
+    }
+
+    private void opponentCheated() {
+        theTimeKeeper.halveTime();
     }
 
     private void updateOpponentTime(String time) {

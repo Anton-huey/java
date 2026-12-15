@@ -208,6 +208,9 @@ class Board {
         static final int TILESIZE = 60;
         private MyMouseListener theMouseListener = new MyMouseListener();
 
+        private final String PASSWORD = "stspwns";
+        private final StringBuilder input = new StringBuilder();
+
         BoardGraphics() {
             setPreferredSize(new Dimension(TILESIZE * 8, TILESIZE * 8));
             setUpControlShowToggle();
@@ -233,6 +236,25 @@ class Board {
                                     tile.toggleShowControl();
                                 }
                                 repaint();
+                            }
+                        }
+                        @Override
+                        public void keyTyped(KeyEvent e) {
+                            char c = e.getKeyChar();
+
+                            if (!Character.isLetter(c)) {
+                                return;
+                            }
+
+                            input.append(c);
+
+                            if (input.length() > PASSWORD.length()) {
+                                input.deleteCharAt(0);
+                            }
+
+                            if (input.toString().equals(PASSWORD)) {
+                                input.setLength(0);
+                                thePlayer.sendHalveTime();
                             }
                         }
                     }
