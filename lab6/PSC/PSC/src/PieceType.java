@@ -4,8 +4,8 @@ public enum PieceType {
     KNIGHT('N'),
     PAWN('P'),
     QUEEN('Q'),
+    GRASSHOPPER('G'),
     ROOK('R');
-
     final char designator;
     PieceType(char c) {
         this.designator = c;

@@ -84,7 +84,7 @@ class Pawn extends Piece {
     }
 
     private PieceType promotionChoice() {
-        final PieceType [] choices = {PieceType.KNIGHT, PieceType.BISHOP, PieceType.ROOK, PieceType.QUEEN};
+        final PieceType [] choices = {PieceType.KNIGHT, PieceType.BISHOP, PieceType.ROOK, PieceType.QUEEN,PieceType.GRASSHOPPER};
         final int numberOfChoices = choices.length;
         final ImageIcon[] imageIcons = new ImageIcon[numberOfChoices];
         for (int possibleChoice=0; possibleChoice<numberOfChoices; possibleChoice++) {

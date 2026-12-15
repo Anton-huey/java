@@ -56,6 +56,7 @@ abstract class Piece {
                 case BISHOP: newPiece = new Bishop(board,pos,pc); break;
                 case ROOK: newPiece = new Rook(board,pos,pc); break;
                 case QUEEN: newPiece = new Queen(board,pos,pc); break;
+                case GRASSHOPPER: newPiece = new Grasshopper(board,pos,pc); break;
            }
            newPiece.designator = type.designator;
            newPiece.getImage();
