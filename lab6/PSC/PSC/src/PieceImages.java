@@ -4,7 +4,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 
 public class PieceImages {
-    BufferedImage BB, BK, BN, BP, BQ, BR, WB, WK, WN, WP, WQ, WR;
+    BufferedImage BB, BK, BN, BP, BQ, BR,BG, WB, WK, WN, WP, WQ, WR,WG;
     PieceImages () {
         //originals are here: String url = "https://upload.wikimedia.org/wikipedia/commons/2/28/Chess_nlt60.png";
         // But we'll use local files instead.
@@ -16,6 +16,7 @@ public class PieceImages {
             BP = ImageIO.read(getClass().getResourceAsStream("Pieces/BP.png"));
             BQ = ImageIO.read(getClass().getResourceAsStream("Pieces/BQ.png"));
             BR = ImageIO.read(getClass().getResourceAsStream("Pieces/BR.png"));
+            BG = ImageIO.read(getClass().getResourceAsStream("Pieces/BG.png"));
 
             WB = ImageIO.read(getClass().getResourceAsStream("Pieces/WB.png"));
             WK = ImageIO.read(getClass().getResourceAsStream("Pieces/WK.png"));
@@ -23,6 +24,8 @@ public class PieceImages {
             WP = ImageIO.read(getClass().getResourceAsStream("Pieces/WP.png"));
             WQ = ImageIO.read(getClass().getResourceAsStream("Pieces/WQ.png"));
             WR = ImageIO.read(getClass().getResourceAsStream("Pieces/WR.png"));
+            WG = ImageIO.read(getClass().getResourceAsStream("Pieces/WG.png"));
+
 
         } catch (Exception e) {
             System.out.println("Failed to load image");
@@ -44,6 +47,8 @@ public class PieceImages {
                 return BQ;
             case ROOK:
                 return BR;
+            case GRASSHOPPER:
+                return BG;
         };
         return null;
     }
@@ -62,6 +67,8 @@ public class PieceImages {
                 return WQ;
             case ROOK:
                 return WR;
+            case GRASSHOPPER:
+                return WG;
         };
         return null;    // ow java complains there is no return statement
     }
