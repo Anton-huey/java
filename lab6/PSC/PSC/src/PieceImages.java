@@ -1,16 +1,7 @@
 // This class is no longer used
 
 import javax.imageio.ImageIO;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.TrustManager;
-import javax.net.ssl.X509TrustManager;
 import java.awt.image.BufferedImage;
-import java.net.URL;
-import java.security.cert.X509Certificate;
-
-// No longer used.
-
 
 public class PieceImages {
     BufferedImage BB, BK, BN, BP, BQ, BR, WB, WK, WN, WP, WQ, WR;

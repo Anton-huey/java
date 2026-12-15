@@ -98,6 +98,8 @@ class Player {
 
     private void opponentCheated() {
         theTimeKeeper.halveTime();
+        showTime(false);
+        sendTime(theTimeKeeper.timeToString());
     }
 
     private void updateOpponentTime(String time) {
