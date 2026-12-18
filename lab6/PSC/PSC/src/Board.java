@@ -295,30 +295,57 @@ class Board {
             public void mouseExited(MouseEvent e) {}
 
             public void mousePressed(MouseEvent mouseEvent) {
-                waitForLock();
-                Tile tile = getTile(mouseEvent);
-                if (tile.hasMovablePiece()) {
-                    currentlyDraggedPiece = tile.getInhabitant();
-                    currentlyDraggedPiece.makeDragged();
-                    placeCurrentlyDraggedPiece(mouseEvent);
+                TilePosition pos = getDraggedPosition(mouseEvent).tilePosition();
+
+                if (!pos.isLegal()) {
+                    return;
                 }
-                releaseLock();
-            }
+
+                waitForLock();
+
+                try {
+                    Tile tile = getTile(mouseEvent);
+
+                    if (tile.hasMovablePiece()) {
+                        currentlyDraggedPiece = tile.getInhabitant();
+                        currentlyDraggedPiece.makeDragged();
+                        placeCurrentlyDraggedPiece(mouseEvent);
+                    }
+                } 
+                finally {
+                    releaseLock();
+                }
+        }
 
             public void mouseReleased(MouseEvent mouseEvent) {
                 waitForLock();
-                if (isDragging()) {
-                    TilePosition target = getDraggedPosition(mouseEvent).tilePosition();
-                    makeMyMove(target, currentlyDraggedPiece);
-                    removeCurrentlyDraggedPiece();
+                
+                try {
+                    if (isDragging()) {
+                        TilePosition target = getDraggedPosition(mouseEvent).tilePosition();
+
+                        if (target.isLegal()) {
+                            makeMyMove(target, currentlyDraggedPiece);
+                        }
+
+                        removeCurrentlyDraggedPiece();
+                        repaint();
+                    }
                 }
-                releaseLock();
+                finally {
+                    releaseLock();
+                }
             }
 
             public void mouseDragged(MouseEvent mouseEvent) {
                 waitForLock();
-                placeCurrentlyDraggedPiece(mouseEvent);
-                releaseLock();
+
+                try {
+                    placeCurrentlyDraggedPiece(mouseEvent);
+                }
+                finally {
+                    releaseLock();
+                }
             }
 
             private void placeCurrentlyDraggedPiece(MouseEvent mouseEvent) {
