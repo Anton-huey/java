@@ -29,7 +29,7 @@ abstract class Piece {
 
     abstract ArrayList<TilePosition> computeAttacks();
 
-    final static BufferedImage getPieceImage (PieceColor color, char designator) {
+    static BufferedImage getPieceImage(PieceColor color, char designator) {
          String name;
          BufferedImage image = null;
          name = (color == PieceColor.White) ? "W" : "B";

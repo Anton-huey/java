@@ -53,7 +53,7 @@ class Board {
 
     private void createStartPosition() {
         PieceColor opponentColor = orientation.opposite();
-        PieceType[] initialRow = {PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
+        PieceType[] initialRow = {PieceType.ROOK, PieceType.GRASSHOPPER, PieceType.BISHOP, PieceType.QUEEN,
                 PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK};
         int kingFile = 4;
         if (! orientationAsWhite()) {
